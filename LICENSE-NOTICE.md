@@ -1,0 +1,1 @@
+The upstream ub-mode skill and companion repositories are separate projects. The crapper, dryer and mutator repositories identify their license as 0BSD. Check each upstream repository's current LICENSE file before redistributing copied source. This plugin contains integration code and a concise workflow adaptation, not vendored analyzer implementations.

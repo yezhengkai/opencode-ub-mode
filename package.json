@@ -1,0 +1,10 @@
+{
+  "name": "opencode-ub-mode",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "OpenCode v2 plugin integrating ub-mode engineering workflow and Uncle Bob quality tools",
+  "exports": { ".": "./src/index.ts" },
+  "dependencies": { "@opencode/plugin": "latest" },
+  "devDependencies": { "@types/bun": "latest", "typescript": "^5.8.3" }
+}
