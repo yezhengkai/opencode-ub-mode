@@ -107,5 +107,5 @@ Then load it in a disposable OpenCode V2 project and verify:
 
 - This package targets the **V2** plugin contract: `Plugin.define`, `ctx.skill.transform`, `ctx.command.transform`, `ctx.tool.transform`, and `ctx.session.hook`.
 - It is not a V1 plugin and intentionally does not export a V1 `server()` implementation.
-- Upstream skill text is summarized/reformatted in `src/skill.ts`; consult the canonical source for changes and attribution.
+- Upstream skill text in `src/skill.ts` matches `SKILL.md` from `unclebob/ub-mode`; consult the canonical source for changes and attribution.
 - Before publishing, pin `@opencode/plugin` to the exact compatible V2 SDK version used in your OpenCode installation rather than relying on `latest`.
