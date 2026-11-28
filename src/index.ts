@@ -1,9 +1,12 @@
-import { Plugin } from "@opencode/plugin";
+import { Plugin, Skill } from "@opencode/plugin";
 import { spawn } from "node:child_process";
 import { isAbsolute, relative, resolve, sep } from "node:path";
-import { UB_MODE_SKILL } from "./skill";
+import { UB_MODE_DESCRIPTION, UB_MODE_SKILL } from "./skill";
 
 type ToolInput = Record<string, unknown>;
+
+const UB_MODE_GUARDRAILS =
+  "Guardrails: do not claim quality gates passed unless the tools actually ran successfully; start ub_mutate with changed files/functions before expanding; treat ub_dry matches as review candidates rather than automatic edits; do not push, delete unused worktrees/files, or discard uncommitted work without explicit user approval.";
 
 const objectInput = {
   type: "object",
@@ -87,14 +90,16 @@ export default Plugin.define({
     };
 
     await ctx.skill.transform((editor) => {
-      editor.add({
-        id: "ub-mode",
-        name: "ub-mode",
-        description: "Disciplined engineering workflow: First Make it Work, Then Make it Right, Follow Practice. Use for code changes.",
-        path: resolve(projectRoot, ".opencode/skills/ub-mode/SKILL.md"),
-        content: UB_MODE_SKILL,
-        autoinvoke: false
-      });
+      editor.add(
+        Skill.Info.make({
+          id: Skill.ID.make("ub-mode"),
+          name: Skill.Name.make("ub-mode"),
+          description: UB_MODE_DESCRIPTION,
+          path: Skill.Info.fields.path.make(resolve(projectRoot, ".opencode/skills/ub-mode/SKILL.md")),
+          content: UB_MODE_SKILL,
+          autoinvoke: false
+        })
+      );
     });
 
     await ctx.command.transform((editor) => {
@@ -104,7 +109,7 @@ export default Plugin.define({
         execute: async ({ sessionID, prompt, delivery }) => {
           await ctx.session.prompt({
             sessionID,
-            text: `${UB_MODE_SKILL}\n\nApply this workflow to the task below. Keep an action log and report the verification results.\n\n${prompt.text}`,
+            text: `${UB_MODE_SKILL}\n\n${UB_MODE_GUARDRAILS}\n\nApply this workflow to the task below. Keep an action log and report the verification results.\n\n${prompt.text}`,
             files: prompt.files,
             delivery
           });
@@ -184,7 +189,7 @@ export default Plugin.define({
     await ctx.session.hook("context", (event) => {
       event.system.push({
         type: "text",
-        text: "When changing code, follow ub-mode: First Make it Work, Then Make it Right, Follow Practice. Use ub_crap, ub_dry and ub_mutate as appropriate. Do not claim quality gates passed unless the tools actually ran successfully. Keep an action log and report tests, metrics, limitations, and uncommitted changes."
+        text: `When changing code, follow ub-mode: First Make it Work, Then Make it Right, Follow Practice. Use ub_crap, ub_dry and ub_mutate as appropriate. ${UB_MODE_GUARDRAILS} Keep an action log and report tests, metrics, limitations, and uncommitted changes.`
       });
     });
   }
