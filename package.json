@@ -4,7 +4,21 @@
   "private": true,
   "type": "module",
   "description": "OpenCode v2 plugin integrating ub-mode engineering workflow and Uncle Bob quality tools",
+  "packageManager": "pnpm@12.14.0",
+  "engines": {
+    "node": ">=22"
+  },
   "exports": { ".": "./src/index.ts" },
-  "dependencies": { "@opencode/plugin": "latest" },
-  "devDependencies": { "@types/bun": "latest", "typescript": "^5.8.3" }
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@opencode/plugin": "2.5.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^5.8.3",
+    "vitest": "^5.1.2"
+  }
 }
