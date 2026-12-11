@@ -17,10 +17,16 @@ The skill is based on the upstream `SKILL.md`; the wrapper does not reimplement 
 
 ## Requirements
 
-- OpenCode V2 with the V2 plugin API (`@opencode/plugin`).
-- Bun (used by OpenCode to load/install plugin dependencies).
+### Runtime (using the plugin)
+
+- OpenCode V2 with the V2 plugin API (`@opencode/plugin`) and its built-in plugin loader.
 - The companion tools installed and available on `PATH`, or explicit executable paths in plugin options.
 - `crapper`, `dryer`, and `mutator` currently cover Clojure, Java, Go, TypeScript/JavaScript, Rust, and Python according to their upstream support.
+
+### Development (building and testing)
+
+- Node.js (`>=22`) and `pnpm` (`12.x`).
+- Source code uses standard TypeScript and `node:*` built-ins only (no `Bun.*` runtime globals) so it stays compatible with both Node.js/Vitest during development and OpenCode's runtime loader.
 
 ## Install locally
 
@@ -57,6 +63,8 @@ Add to `opencode.json`:
 
 Restart OpenCode. Invoke `/ub-mode`; tools appear as `ub_crap`, `ub_dry`, `ub_mutate`, and `ub_uml`.
 
+> **Local development note:** When testing a checkout managed with `pnpm` inside `.opencode/plugins/ub-mode`, copy the package files (`package.json`, `src/`) or verify that your OpenCode runtime resolves symlinked directories and `pnpm`'s `node_modules` layout if you mount it via a symbolic link.
+
 For global use, place the package in a stable directory and reference its absolute path in the global OpenCode config.
 
 ## Example tool calls
@@ -92,8 +100,9 @@ Follow the installation instructions in each upstream repository; do not assume 
 ## Development checks
 
 ```bash
-bun install
-bunx tsc --noEmit
+pnpm install
+pnpm typecheck
+pnpm test
 ```
 
 Then load it in a disposable OpenCode V2 project and verify:
